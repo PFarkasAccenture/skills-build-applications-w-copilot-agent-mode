@@ -30,13 +30,40 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Record your plan here before editing code.
 
-- Presentation tier decision:
+- Presentation tier decision: Implement four capability components
+  - Each handles: loading state, error state, empty state, success state
+  - Use API client to fetch data
+  - Components: Activities.tsx, Teams.tsx, Leaderboard.tsx, Workouts.tsx
+  - Command: npm test --prefix octofit-tracker/frontend
+  - Prerequisite: All backend services working
 - Logic tier decision:
+  - Implement createActivity() and createTeam() services
+  - Implement getLeaderboard() service
+  - Implement suggestWorkouts() service
 - Data tier decision:
+  - Add required: true constraints to User, Team, Activity, Workout schemas
+  - Command: npm run test:data --prefix octofit-tracker/backend
+  - Risk: Low — only schema changes, no behavior
 - Activity tracking approach:
+  - Input validation (required fields, well-formed IDs, existing references)
+  - Return deliberate 4xx on validation failure (not 500)
+  - Compute activity points and occurredAt timestamp
+  - Command: npm run test:api --prefix octofit-tracker/backend (partial pass)
 - Team management approach:
+  - Input validation (required fields, well-formed IDs, existing references)
+  - Return deliberate 4xx on validation failure (not 500)
+  - Compute activity points and occurredAt timestamp
+  - Command: npm run test:api --prefix octofit-tracker/backend (partial pass)
 - Leaderboard approach:
+  - Aggregate activities by team, sum points, sort descending, add 1-based rank
+  - Requires activities to exist (depends on step 2)
+  - Command: npm run test:api --prefix octofit-tracker/backend (partial pass)
 - Workout suggestions approach:
+  - Find user by email, check existence (return 4xx if missing)
+  - Query user's recent activities to infer focus
+  - Match workouts by focus or fallback to fitness goal
+  - Return top suggestion with explanation
+  - Requires seeding (depends on step 1)
 
 ## Test plan
 
