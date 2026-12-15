@@ -74,3 +74,21 @@ Record the commands you run and what each failure means.
 - Frontend command: `npm test --prefix octofit-tracker/frontend`
 - Backend build command: `npm run build --prefix octofit-tracker/backend`
 - Frontend build command: `npm run build --prefix octofit-tracker/frontend`
+
+Current Failing Tests
+Data-tier tests (backend/tests/data.contract.test.ts):
+
+✅ User validation (requires name, email, fitnessGoal)
+✅ Team validation (requires name, mascot; members default to empty array)
+✅ Activity validation (requires type, user, team, minutes, points, occurredAt)
+✅ Workout validation (requires focus, minutes, difficulty)
+❌ Seed idempotency - currently failing because models lack validation
+API tests (backend/tests/api.contract.test.ts):
+
+❌ Activity creation & listing - createActivity() throws 501 "not implemented"
+❌ Team creation & listing - createTeam() throws 501 "not implemented"
+❌ Leaderboard - getLeaderboard() returns empty array (no aggregation logic)
+❌ Workout suggestions - suggestWorkouts() returns first workout without filtering/ranking
+Presentation tests (frontend/tests/app.contract.test.tsx):
+
+❌ All four capability pages - Components show placeholder text ("Implementation pending"); API responses are mocked but components don't render real data
